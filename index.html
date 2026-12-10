@@ -4,24 +4,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f5f0">
-<title>Tenue du Jour</title>
+<meta name="theme-color" content="#F4EFE7">
+<title>L’Atelier — Ton dressing personnel</title>
 
 <style>
 :root {
-  --bg: #f7f5f0;
-  --card: #fffefa;
-  --text: #20221f;
-  --muted: #777a72;
-  --green: #566b50;
-  --pale: #dce6d6;
-  --border: #e7e4dc;
+  --bg: #F4EFE7;
+  --card: #FFFCF7;
+  --text: #303B32;
+  --muted: #827D73;
+  --green: #536B5A;
+  --green-dark: #405847;
+  --pale: #E1E9DF;
+  --border: #E8DED1;
+  --terracotta: #C58D72;
+  --shadow: 0 8px 25px rgba(70,65,52,.07);
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
   padding: 0;
-  padding-bottom: 100px;
+  padding-bottom: 105px;
   background: var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
@@ -32,86 +35,237 @@ button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.app { max-width: 900px; margin: auto; padding: 16px; }
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.app { max-width: 900px; margin: auto; padding: 17px; }
+header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+  padding: 5px 2px;
+}
 .logo {
-  background: var(--green); color: white; width: 44px; height: 44px;
-  border-radius: 14px; display: grid; place-items: center; font-size: 24px;
+  background: linear-gradient(145deg,#6F8972,#405847);
+  color: white;
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  box-shadow: 0 5px 14px #536B5A35;
 }
-.brand { font-weight: bold; font-size: 22px; }
-.brand small { display: block; font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+.brand {
+  font-family: Georgia,serif;
+  font-weight: bold;
+  font-size: 28px;
+  letter-spacing: -.8px;
+  color: #354B3D;
+}
+.brand small {
+  display: block;
+  font-family: Arial,sans-serif;
+  font-size: 9px;
+  color: #9A826D;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
 .page { display: none; }
-.page.active { display: block; }
-.hero {
-  background: var(--green); color: white; padding: 24px; border-radius: 22px;
+.page.active { display: block; animation: appear .25s ease; }
+@keyframes appear {
+  from { opacity:0; transform:translateY(5px); }
+  to { opacity:1; transform:translateY(0); }
 }
-.hero h1 { font-size: 34px; margin: 12px 0; }
-.hero p { line-height: 1.5; }
-h2 { font-size: 22px; }
+.hero {
+  background: linear-gradient(135deg,#536B5A,#405847);
+  color: white;
+  padding: 27px 23px;
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero:after {
+  content: "✧";
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  font-size: 75px;
+  color: #ffffff20;
+}
+.hero h1 {
+  font-family: Georgia,serif;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 13px 0;
+  max-width: 330px;
+}
+.hero p { line-height: 1.6; max-width: 390px; color:#f0eee6; font-size:14px; }
+.hero > small { letter-spacing:2px; font-size:10px; color:#e4d7c6; }
+h2 {
+  font-family: Georgia,serif;
+  font-size: 23px;
+  margin-top: 25px;
+  margin-bottom: 13px;
+  color: #354B3D;
+}
 .panel, .outfit {
-  background: var(--card); border: 1px solid var(--border);
-  border-radius: 18px; padding: 15px; margin: 14px 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 14px 0;
+  box-shadow: var(--shadow);
 }
 .btn {
-  background: var(--text); color: white; border: 0;
-  padding: 12px 15px; border-radius: 12px; font-weight: bold;
+  background: var(--text);
+  color: white;
+  border: 0;
+  padding: 12px 16px;
+  border-radius: 13px;
+  font-weight: bold;
+  transition: transform .15s, opacity .15s;
 }
-.btn.green { background: var(--green); }
-.btn.soft { background: var(--pale); color: var(--green); }
-.btn.red { background: #fae8e4; color: #9e3b2e; }
-.btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-.btn.small { padding: 8px 10px; font-size: 12px; }
+.btn:active { transform:scale(.97); }
+.btn.green { background:var(--green); }
+.btn.soft { background:var(--pale); color:var(--green-dark); }
+.btn.red { background:#FAE8E4; color:#9E3B2E; }
+.btn.outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+.btn.small { padding:8px 10px; font-size:12px; }
 .field {
-  display: block; width: 100%; padding: 12px; margin: 6px 0 14px;
-  border: 1px solid var(--border); border-radius: 10px; background: white;
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color:var(--text);
+  outline:none;
 }
-label { display: block; font-size: 13px; font-weight: bold; margin-top: 8px; }
-.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.row > * { min-width: 0; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.item { background: white; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; min-width: 0; }
-.item-photo { height: 115px; display: grid; place-items: center; background: #eeece5; font-size: 42px; overflow: hidden; }
-.item-photo img { width: 100%; height: 100%; object-fit: cover; }
-.item-info { padding: 10px; overflow-wrap: anywhere; }
-.muted { color: var(--muted); font-size: 13px; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
-.actions button { flex: 1; }
-.empty { padding: 20px 10px; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: 14px; }
-.piece { background: #eeece5; border-radius: 12px; overflow: hidden; }
-.piece img { width: 100%; height: 130px; object-fit: cover; }
-.piece-emoji { height: 130px; display: grid; place-items: center; font-size: 42px; }
-.piece div:last-child { padding: 9px; font-size: 13px; background: white; }
-.outfit-pieces { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; margin: 14px 0; }
-.note { background: #edf2e9; padding: 12px; border-radius: 12px; margin: 12px 0; font-size: 13px; line-height: 1.5; }
-.weather-icon { font-size: 48px; }
-.weather-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 14px 0; }
-.weather-stat { background: #f1f0e9; padding: 10px; border-radius: 10px; overflow-wrap: anywhere; }
-.weather-stat b { display: block; font-size: 16px; }
-.weather-stat span { font-size: 11px; color: var(--muted); }
-.hidden { display: none !important; }
+.field:focus { border-color:var(--green); box-shadow:0 0 0 3px #536B5A18; }
+label { display:block; font-size:13px; font-weight:bold; margin-top:9px; color:var(--text); }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.row > * { min-width:0; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.item {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  min-width:0;
+  box-shadow:var(--shadow);
+}
+.item-photo {
+  height:125px;
+  display:grid;
+  place-items:center;
+  background:#EEEAE1;
+  font-size:43px;
+  overflow:hidden;
+}
+.item-photo img { width:100%; height:100%; object-fit:cover; }
+.item-info { padding:11px; overflow-wrap:anywhere; }
+.muted { color:var(--muted); font-size:13px; line-height:1.5; }
+.actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+.actions button { flex:1; }
+.empty {
+  padding:23px 12px;
+  text-align:center;
+  color:var(--muted);
+  border:1px dashed #D9CFC0;
+  border-radius:15px;
+  background:#FFFCF7;
+  line-height:1.5;
+}
+.piece { background:#EEEAE1; border-radius:14px; overflow:hidden; }
+.piece img { width:100%; height:130px; object-fit:cover; }
+.piece-emoji { height:130px; display:grid; place-items:center; font-size:42px; }
+.piece div:last-child { padding:10px; font-size:13px; background:white; }
+.outfit-pieces {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:15px 0;
+}
+.note {
+  background:#EDF2E9;
+  border:1px solid #DCE7D8;
+  padding:13px;
+  border-radius:14px;
+  margin:13px 0;
+  font-size:13px;
+  line-height:1.6;
+  color:#405847;
+}
+.weather-icon { font-size:50px; }
+.weather-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:15px 0;
+}
+.weather-stat {
+  background:#F0EEE7;
+  padding:11px;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.weather-stat b { display:block; font-size:16px; color:var(--green-dark); }
+.weather-stat span { font-size:11px; color:var(--muted); }
+.hidden { display:none !important; }
 .bottomnav {
-  position: fixed; z-index: 100; bottom: 0; left: 0; right: 0;
-  display: flex; overflow-x: auto; justify-content: flex-start; gap: 4px;
-  padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
-  background: #fffefaf5; border-top: 1px solid var(--border);
-  -webkit-overflow-scrolling: touch;
+  position:fixed;
+  z-index:100;
+  bottom:0;
+  left:0;
+  right:0;
+  display:flex;
+  overflow-x:auto;
+  justify-content:flex-start;
+  gap:4px;
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  background:#FFFCF7F2;
+  border-top:1px solid var(--border);
+  box-shadow:0 -5px 20px #00000008;
+  -webkit-overflow-scrolling:touch;
 }
 .navbtn {
-  flex: 1 0 58px; min-width: 58px; border: 0; border-radius: 11px;
-  padding: 7px 3px; background: transparent; color: var(--muted);
-  font-size: 10px; font-weight: bold; display: flex;
-  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  flex:1 0 58px;
+  min-width:58px;
+  border:0;
+  border-radius:13px;
+  padding:8px 3px;
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:bold;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
 }
-.navbtn span { font-size: 21px; }
-.navbtn.active { background: var(--pale); color: var(--green); }
+.navbtn span { font-size:21px; }
+.navbtn.active {
+  background:var(--pale);
+  color:var(--green-dark);
+}
 #toast {
-  position: fixed; z-index: 200; bottom: 90px; left: 50%;
-  transform: translateX(-50%); background: #20221f; color: white;
-  padding: 12px 16px; border-radius: 12px; max-width: 90%;
+  position:fixed;
+  z-index:200;
+  bottom:95px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#354B3D;
+  color:white;
+  padding:13px 17px;
+  border-radius:13px;
+  max-width:90%;
+  box-shadow:var(--shadow);
 }
 @media(min-width:650px) {
-  .grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .outfit-pieces { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .outfit-pieces { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 </style>
 </head>
@@ -119,8 +273,8 @@ label { display: block; font-size: 13px; font-weight: bold; margin-top: 8px; }
 <body>
 <div class="app">
 <header>
-  <div class="logo">✳</div>
-  <div class="brand">Tenue du Jour<small>TON DRESSING, EN MIEUX</small></div>
+  <div class="logo">✧</div>
+  <div class="brand">L’Atelier<small>TON STYLE, TON DRESSING, TON QUOTIDIEN</small></div>
 </header>
 
 <main>
@@ -129,11 +283,11 @@ label { display: block; font-size: 13px; font-weight: bold; margin-top: 8px; }
     <small>TON INSPIRATION DU JOUR</small>
     <h1>Une tenue qui te ressemble.</h1>
     <p>Ton styliste choisit parmi tes vêtements propres en tenant compte de la météo, des couleurs et du style.</p>
-    <button class="btn" onclick="generateOutfit()">✨ Suggérer une tenue</button>
+    <button class="btn" onclick="generateOutfit()">✧ Suggérer une tenue</button>
   </div>
   <div class="panel" id="homeWeather">
     <b>🌦️ Météo du jour</b>
-    <p class="muted">Choisis une ville dans l’onglet Météo pour adapter tes tenues.</p>
+    <p class="muted">Choisis la météo dans l’onglet Météo pour adapter tes tenues.</p>
     <button class="btn soft" onclick="showTab('weather')">Ouvrir la météo</button>
   </div>
   <h2>Ta tenue suggérée</h2>
@@ -297,7 +451,7 @@ function load() {
   }
 }
 
-/* NAVIGATION : les onglets sont gérés par un seul écouteur de clics. */
+/* NAVIGATION */
 function showTab(name) {
   const allowed = ["home","closet","weather","laundry","favorites","profile"];
   if (!allowed.includes(name)) name = "home";
@@ -472,7 +626,7 @@ window.markLaundry = markLaundry;
 window.markClean = markClean;
 window.deleteClothes = deleteClothes;
 
-/* STYLISTE : météo, couleurs et cohérence des vêtements. */
+/* STYLISTE */
 function colorScore(a,b) {
   a = (a || "").toLowerCase();
   b = (b || "").toLowerCase();
@@ -642,7 +796,7 @@ function renderOutfit() {
   const isFavorite = state.favorites.some(f => (f.items||[]).map(x=>x.id).sort().join(",") === signature);
 
   box.innerHTML = `
-    <b style="font-size:20px">✨ ${esc(currentOutfit.title)}</b>
+    <b style="font-size:20px">✧ ${esc(currentOutfit.title)}</b>
     <p class="muted">Tenue choisie parmi tes vêtements disponibles.</p>
     <div class="outfit-pieces">
       ${items.map(c => `<div class="piece">
@@ -833,7 +987,7 @@ function renderWeather() {
             ? "Il fait chaud : privilégie les vêtements légers et un short si tu en as."
             : "Température modérée : choisis une tenue équilibrée."}
     </div>
-    <button class="btn green" onclick="generateOutfit()">✨ Créer une tenue adaptée</button>`;
+    <button class="btn green" onclick="generateOutfit()">✧ Créer une tenue adaptée</button>`;
 }
 window.loadWeatherByCity = loadWeatherByCity;
 window.loadWeatherByLocation = loadWeatherByLocation;
@@ -843,7 +997,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "tenue-du-jour.json";
+  a.download = "atelier-dressing.json";
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -858,10 +1012,12 @@ function clearData() {
 window.exportData = exportData;
 window.clearData = clearData;
 
-/* Démarrage */
+/* DÉMARRAGE */
 load();
 renderAll();
 showTab("home");
 </script>
 </body>
 </html>
+
+
